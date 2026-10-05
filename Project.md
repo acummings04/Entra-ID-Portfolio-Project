@@ -81,6 +81,21 @@ Below is an image of the finalized policy. The major difference between per-user
 10. Role Change + Access Audit
 When a user changes roles it is important to not only provide them with the privileges needed for their new job, but to also remove any old privileges that are no longer needed. This is an important step of the user management lifecycle that helps reduce the risk of excessive privileges as outlined earlier. In this example, when the employee moves from the finance department to IT, we need to first remove any old privileges related to application development. Since we used group assigned roles, moving our user to a different security group will automatically remove old roles while assigning new ones. One problem however, is that some users will need privileges above the baseline meaning they must be assigned at the user level. Roles assigned at the user level can easily be forgotten and maintained during role changes, which is why access audits become important for detecting any outstanding privileges.
 
+Here we can see our user's group assignment for the old role, which will need to be changed.
+<img width="1595" height="940" alt="Screenshot 2026-09-29 202826" src="https://github.com/user-attachments/assets/b7d1eb33-bd71-4510-bbe6-988538aeecb3" />
 
-11. Offboarding
+Next we can add our new group, and have our user inherit the roles assigned with that group.
+<img width="1595" height="938" alt="Screenshot 2026-09-29 202842" src="https://github.com/user-attachments/assets/541ce7c1-67ea-41d6-b905-6da3f7b093a9" />
+
+Finally we can remove the user from the old group, as well as any roles assigned with it.
+<img width="1598" height="939" alt="Screenshot 2026-09-29 202955" src="https://github.com/user-attachments/assets/0c1312f4-adc4-4ab7-a8c3-e24d53bcd4c5" />
+
+Now when we look at the user's assigned roles, we have updated any privileges needed for the new role while removing any old one, using least privilege to increase security in our directory environment. As said earlier, it is important to check for any privileges assigned at the user level, since they will need to be manually removed.
+
+<img width="1599" height="938" alt="Screenshot 2026-10-04 201351" src="https://github.com/user-attachments/assets/93fddcb9-7e20-46fe-9a3f-98841713c7d6" />
+
+12. Offboarding
 The last step of user management is offboarding. Once a user leaves, it is important to disable the user account to prevent logins while also removing all privileges given to the account either at the group or user level. It is also important to avoid deleting the account since the logs and compliance data related to it might be needed later. Different companies might have different ways of managing archived accounts, but you can also move the user to a new group meant for archived users.
+
+<img width="1595" height="941" alt="Screenshot 2026-10-04 203316" src="https://github.com/user-attachments/assets/e7aa0f49-6e92-4a87-a197-533fdcdfebd2" />
+
