@@ -23,7 +23,7 @@ This project covers the following functions within Entra:
 * **Offboarding**: Simulated account deactivation procedures to prevent unauthorized access
 
 ## **Project Documentation**
-The full documentation including screenshots and explanations of these security concepts is in [Project.md]()
+The full documentation including screenshots and explanations of these security concepts is in [Project.md](https://github.com/acummings04/Entra-ID-Portfolio-Project/blob/main/Project.md)
 
 ## **Learning Objectives**
 As a result of this project, I was able to gain practical experience with:
