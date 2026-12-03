@@ -1,8 +1,10 @@
-1: Scenario - In this project, I will showcase a simulated environment for a company featuring multiple employees and departments. This company uses Entra ID for its cloud directory services including user authentication services as well as administrator privilege authorization. This project will use Entra ID to create users, groups, assign roles according to department and job responsibilities using least privilege, set up MFA, conditional access, and privileged identity management. I will also document the lifecycle of a user from onboarding to offboarding.
+**1: Scenario**  
+In this project, I will showcase a simulated environment for a company featuring multiple employees and departments. This company uses Entra ID for its cloud directory services including user authentication services as well as administrator privilege authorization. This project will use Entra ID to create users, groups, assign roles according to department and job responsibilities using least privilege, set up MFA, conditional access, and privileged identity management. I will also document the lifecycle of a user from onboarding to offboarding.
 
-2: Business Problem and Risks - Since identity management is done manually, there are several risks created with this process. The first is that we need to create a framework for the lifecycle management of users. One risk is the possibility of outdated or excessive user access privileges. Since the granting and revoking of privileges is done by an administrator, it is possible that old privileges might be retained after a role change. This is a high risk that can increase the scope of damage that can be caused by an attacker in the case of an account compromise. By limiting user privileges and access to resources, we can reduce the possible damage that can be done. Another risk is the security of individual accounts, specifically those with higher privileges. Since admins are responsible for setting and enforcing authentication policies, it is important to choose strong policies that protect user accounts without impacting productivity. Since authentication acts as the first line of defense in IAM, it is critical that this risk is addressed with proper policies that are enforced on highly privileged users. The goal of this project is to use Entra ID to solve the problems of user management and authorization as well as secure authentication practices.
+**2: Business Problem and Risks** 
+Since identity management is done manually, there are several risks created with this process. The first is that we need to create a framework for the lifecycle management of users. One risk is the possibility of outdated or excessive user access privileges. Since the granting and revoking of privileges is done by an administrator, it is possible that old privileges might be retained after a role change. This is a high risk that can increase the scope of damage that can be caused by an attacker in the case of an account compromise. By limiting user privileges and access to resources, we can reduce the possible damage that can be done. Another risk is the security of individual accounts, specifically those with higher privileges. Since admins are responsible for setting and enforcing authentication policies, it is important to choose strong policies that protect user accounts without impacting productivity. Since authentication acts as the first line of defense in IAM, it is critical that this risk is addressed with proper policies that are enforced on highly privileged users. The goal of this project is to use Entra ID to solve the problems of user management and authorization as well as secure authentication practices.
 
-3 Documentation
+**3 Documentation**
 
 1. Group Creation
 In our simulated company, we have already created 2 security groups categorized by departments. Creating groups is the first step toward managing user identities, and can be used to assign roles and permissions to a group. This allows any roles assigned to the group to be inherited to any users assigned within that group, making permission auditing simpler. For this project, we will only be assigning roles at the user level.
@@ -38,7 +40,7 @@ Now when we attempt to sign in with this user's account, we will get a prompt to
 <img width="1594" height="904" alt="Screenshot 2026-09-20 153749" src="https://github.com/user-attachments/assets/461f4b33-449e-4765-b6f7-9ac7bb8387ad" />
 
 
-7. Conditional Access
+6. Conditional Access
 Conditional access offers greater control compared to per-user MFA since it allows assignment to users or groups, as well as granular control over what conditions require MFA for specific resources.
 
 We can start by creating a conditional access policy limited to the Finance group we created earlier. This way, only users within this security group will be included in this policy.
@@ -62,7 +64,7 @@ Below is an image of the finalized policy. The major difference between per-user
 <img width="1599" height="940" alt="Screenshot 2026-09-28 211043" src="https://github.com/user-attachments/assets/d97a8595-6b78-4d2e-a6dd-ec3e1e56845e" />
 
 
-9. Role Change + Access Audit
+7. Role Change + Access Audit
 When a user changes roles it is important to not only provide them with the privileges needed for their new job, but to also remove any old privileges that are no longer needed. This is an important step of the user management lifecycle that helps reduce the risk of excessive privileges as outlined earlier. In this example, when the employee moves from the finance department to IT, we need to first remove any old privileges related to application development. Since we used group assigned roles, moving our user to a different security group will automatically remove old roles while assigning new ones. One problem however, is that some users will need privileges above the baseline meaning they must be assigned at the user level. Roles assigned at the user level can easily be forgotten and maintained during role changes, which is why access audits become important for detecting any outstanding privileges.
 
 Here we can see our user's group assignment for the old role, which will need to be changed.
@@ -78,19 +80,30 @@ Now when we look at the user's assigned roles, we have updated any privileges ne
 
 <img width="1599" height="938" alt="Screenshot 2026-10-04 201351" src="https://github.com/user-attachments/assets/93fddcb9-7e20-46fe-9a3f-98841713c7d6" />
 
-10. Offboarding
-The last step of user management is offboarding. Once a user leaves, it is important to disable the user account to prevent logins while also removing all privileges given to the account either at the group or user level. It is also important to avoid deleting the account since the logs and compliance data related to it might be needed later. Different companies might have different ways of managing archived accounts, but you can also move the user to a new group meant for archived users.
+8. Offboarding
+The last step of user management is offboarding. Once a user leaves, it is important to disable the user account to prevent logins while also removing all privileges given to the account either at the group or user level. It is also important to avoid deleting the account since the logs and compliance data related to it might be needed later.
 
 <img width="1595" height="941" alt="Screenshot 2026-10-04 203316" src="https://github.com/user-attachments/assets/e7aa0f49-6e92-4a87-a197-533fdcdfebd2" />
 
-4: Recommendations - One of the major recommendations is the use of conditional access. While MFA is helpful as an added layer of security during authentication, it could also become an impediment. Since security and convenience are inversely proportional, the added layer of security could cause inconvenience and wasted time for end users. This is why conditional access is helpful, since you can set policies of when MFA should required, such as when signing in from a new device or when outside the standard geo-zone. 
+**4: Recommendations** 
+One of the major recommendations is the use of conditional access. While MFA is helpful as an added layer of security during authentication, it could also become an impediment. Since security and convenience are inversely proportional, the added layer of security could cause inconvenience and wasted time for end users. This is why conditional access is helpful, since you can set policies of when MFA should required, such as when signing in from a new device or when outside the standard geo-zone. 
 
 Another recommendation is for frequent access and permission audits. It is a regular occurrence for employees to be promoted or switch roles, gaining new permissions while no longer needing old ones. For this reason it is normal for old and outdated permissions to be left on accounts, creating new vulnerabilities. It is important that audits be performed on a regular basis, for example weekly, to catch any outdated privileges 
 
-5: Differences in a production environment - Although this project helps discuss and remediate some business problems, it does not represent a full IAM solution. Most companies have additional resources and applications that that they must manage user access for. Although this project discusses a solution for user management, it does not cover application management.
+**5: Differences in a production environment** 
+Although this project helps discuss and remediate some business problems, it does not represent a full IAM solution. Most companies have additional resources and applications that that they must manage user access for. Although this project discusses a solution for user management, it does not cover application management.
 
 Another challenge in a production environment is the introduction of new policies. When introducing new policies such as conditional access, there is always a chance that something can go wrong. Although this project gives experience on how to set up and enforce authentication policies, it does not match the nuance of a real environment. Other factors need to be considered such as when a policy is implemented as well as on what scale. For example, it is helpful to test a conditional access policy on an experiment groups to ensure it does not cause any unexpected issues.
 
 Need for automated access reviews - Although this project helps define the importance of access reviews while conducting one for a single account, this project does not match the number of users in a real environment. For this reason, access reviews can be more complex and time consuming than shown in this project. This is why... 
+
+**6: Conclusion**
+This is a beginner project that simulates key IAM functions while allowing me to gain hands on experience using information learned in college courses and preparation for certificates, such as
+
+* User lifecycle management
+* Role Based Access Control
+* Least Privilege
+* Conditional Access
+* 
 
 
